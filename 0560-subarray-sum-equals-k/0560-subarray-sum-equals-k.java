@@ -1,20 +1,15 @@
 class Solution {
     public int subarraySum(int[] nums, int k) {
         int n = nums.length;
-        /*int[] prefixSum = new int[n];
-        prefixSum[0] = nums[0];
-        for(int i = 1 ; i < n ; i ++){
-            prefixSum[i] = prefixSum[i - 1] + nums[i];
-        }*/
-        HashMap<Integer , Integer> mpp = new HashMap<>();
-        mpp.put(0 , 1);
-        int count = 0 , curPrefixSum = 0;
-        for(int i = 0 ; i < n ; i ++){
-            curPrefixSum += nums[i];
-            int sumToRemove = curPrefixSum - k;
-            count += mpp.getOrDefault(sumToRemove , 0);
-            mpp.put(curPrefixSum , mpp.getOrDefault(curPrefixSum , 0) + 1);
+        HashMap<Integer,Integer> preSum = new HashMap<>();
+        preSum.put(0,1);//There's one array with prefix sum = 0 i.e., []
+        int curSum = 0, cnt = 0;
+        for(int i = 0; i < n ; i ++){
+            curSum += nums[i];
+            int sumToRemove = curSum - k;
+            cnt += preSum.getOrDefault(sumToRemove, 0);
+            preSum.put(curSum, preSum.getOrDefault(curSum,0) + 1);
         }
-        return count;
+        return cnt;
     }
 }
